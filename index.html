@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fila de triagem (demonstração)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <p class="faixa">Demonstração com dados fictícios. Nada é enviado para fora do seu navegador.</p>
+
+  <main class="pagina">
+    <header class="topo">
+      <div>
+        <h1>Fila de triagem</h1>
+        <p>Um painel ao lado da lista reúne os documentos de cada caso em um PDF e envia para uma conversa separada. Um envio incerto nunca é repetido sem conferência.</p>
+      </div>
+      <dl class="placar">
+        <div><dt>Enviados</dt><dd id="n-enviados">0</dd></div>
+        <div><dt>Precisam de atenção</dt><dd id="n-atencao">0</dd></div>
+        <div><dt>Recebidos pelo assistente</dt><dd id="n-recebidos">0</dd></div>
+        <div><dt>Duplicados</dt><dd id="n-duplicados">0</dd></div>
+      </dl>
+    </header>
+
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+
+    <!-- Desabilitado até a página conseguir a trava de "aba única" (ver app.js) -->
+    <fieldset id="demo" class="demo" disabled>
+      <legend class="so-leitor">Demonstração</legend>
+
+      <!-- Controles que só existem na demo: não fariam parte da ferramenta -->
+      <section class="controles" aria-label="Controles da demonstração">
+        <fieldset id="problemas">
+          <legend>Provoque um problema</legend>
+          <label><input type="radio" name="problema" value="" checked> Nenhum</label>
+          <label><input type="radio" name="problema" value="documento"> Um documento não carrega</label>
+          <label><input type="radio" name="problema" value="resposta"> O envio chega, mas a resposta se perde</label>
+          <label><input type="radio" name="problema" value="conexao"> A conexão cai antes de chegar</label>
+          <p class="dica">Vale uma vez, para o próximo caso que passar por essa etapa.</p>
+        </fieldset>
+        <fieldset id="ritmos">
+          <legend>Ritmo</legend>
+          <label><input type="radio" name="ritmo" value="3000"> Lento</label>
+          <label><input type="radio" name="ritmo" value="1200" checked> Normal</label>
+          <label><input type="radio" name="ritmo" value="350"> Rápido</label>
+        </fieldset>
+        <div class="comandos">
+          <button type="button" id="recarregar">Recarregar a página</button>
+          <button type="button" id="zerar">Zerar demo</button>
+        </div>
+      </section>
+
+      <div class="moldura">
+        <!-- Lado esquerdo: um sistema inventado, com a lista de casos -->
+        <section class="lista" aria-labelledby="t-casos">
+          <h2 id="t-casos">Casos para preparar</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><input type="checkbox" id="marcar-todos" aria-label="Marcar todos"></th>
+                <th scope="col">Caso</th>
+                <th scope="col" class="extra">Documentos</th>
+                <th scope="col" class="extra">Desde</th>
+                <th scope="col">No lote</th>
+              </tr>
+            </thead>
+            <tbody id="lista-casos"></tbody>
+          </table>
+        </section>
+
+        <!-- Lado direito: o painel da ferramenta -->
+        <section class="painel" aria-labelledby="t-painel">
+          <div class="painel-topo">
+            <h2 id="t-painel">Painel de triagem</h2>
+            <p id="situacao" role="status" tabindex="-1"></p>
+          </div>
+
+          <div class="abas" role="tablist" aria-label="Partes do painel">
+            <button type="button" role="tab" id="aba-lote" aria-controls="parte-lote">Lote</button>
+            <button type="button" role="tab" id="aba-conversas" aria-controls="parte-conversas">Conversas</button>
+            <button type="button" role="tab" id="aba-registro" aria-controls="parte-registro">Registro</button>
+          </div>
+
+          <div class="parte" role="tabpanel" id="parte-lote" aria-labelledby="aba-lote">
+            <p class="dica">Marque casos na lista. O lote segue a ordem da lista, um caso por vez.</p>
+            <button type="button" id="montar" class="largo">Preparar lote</button>
+            <div class="comandos">
+              <button type="button" id="iniciar" class="principal">Iniciar</button>
+              <button type="button" id="pausar">Pausar</button>
+            </div>
+            <p class="dica">
+              <span class="amostra-linha" aria-hidden="true"></span>
+              A linha marca a tentativa gravada. Antes dela, um erro permite tentar de novo. Depois dela, só conferindo.
+            </p>
+            <p id="fila-vazia">Nenhum caso no lote.</p>
+            <ol id="lista-fila"></ol>
+          </div>
+
+          <div class="parte" role="tabpanel" id="parte-conversas" aria-labelledby="aba-conversas" hidden>
+            <p id="conversas-vazias">Nenhuma conversa ainda. Cada caso enviado ganha a sua.</p>
+            <label id="escolha-conversa">Conversa <select id="conversa-atual"></select></label>
+            <div id="conversa" class="conversa" tabindex="-1" role="group" aria-label="Conversa"></div>
+          </div>
+
+          <div class="parte" role="tabpanel" id="parte-registro" aria-labelledby="aba-registro" hidden>
+            <ol id="lista-eventos" tabindex="0" aria-label="Registro de eventos"></ol>
+          </div>
+        </section>
+      </div>
+    </fieldset>
+
+    <footer><a href="testes.html">Ver os testes do motor</a></footer>
+  </main>
+
+  <noscript><p class="aviso">Esta demonstração precisa de JavaScript.</p></noscript>
+  <script src="servico.js"></script>
+  <script src="fila.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
